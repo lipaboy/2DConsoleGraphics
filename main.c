@@ -11,6 +11,7 @@ int sqr(int x)
 void square(Frame *frame, int *per,int x,int y,short Colour,int newline);
 void moveXY(int  *const p_x,int  * const p_is_right,int znach);
 int absolute(int a);
+void red_left_yellow_right(int x_red,int size,int x_yellow,int y_red,int y_yellow,int * const  is_right_yellow,int * const is_right_red,int *const is_Up1,int *const is_Up);
 int main()
 
 {
@@ -25,14 +26,14 @@ int main()
 
     drawBackground(frame, blackF);
     display(frame);
-    int x=12;
-    int y=64-15;
-    int x1=40;
-    int y1=2;
+    int x_red=20;
+    int y_red=35;
+    int x_yellow=20;
+    int y_yellow=2;
     int per = 0;
-    int is_right=1;
+    int is_right_red=1;
     int is_Up=1;
-    int is_right1=0;
+    int is_right_yellow=0;
     int is_Up1=1;
     int size=17;
     
@@ -45,34 +46,17 @@ int main()
 
         drawBackground(frame, blackF);
 
-        square(frame,&per,x,y,redF,size);
-        square(frame, &per,x1,y1,yellowF,size);
+        square(frame,&per,x_red,y_red,redF,size);
+        square(frame, &per,x_yellow,y_yellow,yellowF,size);
         display(frame);
-        if (x+size>=x1 && absolute(x+size-x1)<=1 && absolute(y-y1)>=0 && absolute(y-y1)<=size)
-        {
-            is_right1=1-is_right1;
-            is_right=1-is_right;
-        }
-        else if (x<=x1+size && absolute(x1+size-x)<=1 && absolute(y-y1)>=0 && absolute(y-y1)<=size)
-        {
-            is_right1=1-is_right1;
-            is_right=1-is_right;
-        }
-        else if (y<=y1+size && absolute(y1+size-y)<=1 && absolute(x-x1)>=0 && absolute(x-x1)<=size)
-        {
-            is_Up1=1-is_Up1;
-            is_Up=1-is_Up;
-        }
-        else if (y+size>=y1 && absolute(y1-(y+size))<=1 && absolute(x-x1)>=0 && absolute(x-x1)<=size)
-        {
-            is_Up1=1-is_Up1;
-            is_Up=1-is_Up;
-        }
-        moveXY(&x,&is_right,74 -size);
+        red_left_yellow_right(x_red,size, x_yellow,y_red, y_yellow,&is_right_yellow,&is_right_red,&is_Up1,&is_Up);
+
+        
+       // moveXY(&x_red,&is_right_red,S_WIDTH -size);
         Sleep(100);
-        moveXY(&y,&is_Up,74 -size);
-        moveXY(&x1,&is_right1,74 -size);
-        moveXY(&y1,&is_Up1,74 -size);
+        moveXY(&y_red,&is_Up,S_HEIGHT -size);
+       // moveXY(&x_yellow,&is_right_yellow,S_WIDTH -size);
+        moveXY(&y_yellow,&is_Up1,S_HEIGHT -size);
 
 
         
@@ -90,6 +74,24 @@ int main()
     free(frame);
 }
 
+ void red_left_yellow_right(int x_red,int size,int x_yellow,int y_red,int y_yellow,int * const  is_right_yellow,int * const is_right_red,int *const is_Up1,int *const is_Up)
+    {
+         if ((x_red+size>=x_yellow && absolute(x_red+size-x_yellow)<=1) || (x_red<=x_yellow+size && absolute(x_yellow+size-x_red)<=1)
+            && absolute(y_red-y_yellow)>=0 && absolute(y_red-y_yellow)<=size)
+        {
+            (*is_right_yellow)=1-(*is_right_yellow);
+            (*is_right_red)=1-(*is_right_red);
+        }
+        if ((y_red<=y_yellow+size && absolute(y_yellow+size-y_red)<=1)|| (y_red+size>=y_yellow && absolute(y_yellow-(y_red+size))<=1 )
+            && absolute(x_red-x_yellow)>=0 && absolute(x_red-x_yellow)<=size)
+        {
+            (*is_Up1)=1-(*is_Up1);
+            (*is_Up)=1-(*is_Up);
+        }
+        
+    }
+    
+        
 int absolute(int a)
 {
     if(a<0)

@@ -7,7 +7,7 @@
 #include <stdlib.h>
 
 #define S_WIDTH 80
-#define S_HEIGHT 80
+#define S_HEIGHT 100
 
 #pragma comment(lib, "User32.lib")
 
