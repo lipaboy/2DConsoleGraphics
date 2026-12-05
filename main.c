@@ -26,14 +26,18 @@ int main()
 
     drawBackground(frame, blackF);
     display(frame);
-    int x_red=20;
-    int y_red=35;
-    int x_yellow=50;
-    int y_yellow=35;
-    int is_right_red=1;
-    int is_Up=1;
-    int is_right_yellow=0;
-    int is_Up1=0;
+    int x_squares[2];
+    int y_squares[2];
+    x_squares[0]=20;
+    x_squares[1]=50;
+    y_squares[0]=35;
+    y_squares[1]=35;
+    int arr_right[2];
+    int arr_Up[2];
+    arr_right[0]=1;
+    arr_right[1]=0;
+    arr_Up[0]=1;
+    arr_Up[1]=0;
     int size=17;
     
     while (1)
@@ -44,13 +48,13 @@ int main()
         }
 
         drawBackground(frame, blackF);
-        collision_squares(x_red,size, x_yellow,y_red, y_yellow,&is_right_yellow,&is_right_red,&is_Up1,&is_Up);
-        moveXY(&x_red,&is_right_red,S_WIDTH -size);
-        moveXY(&y_red,&is_Up,S_HEIGHT -size);
-        moveXY(&x_yellow,&is_right_yellow,S_WIDTH -size);
-        moveXY(&y_yellow,&is_Up1,S_HEIGHT -size);
-        square(frame,x_red,y_red,redF,size);
-        square(frame,x_yellow,y_yellow,yellowF,size);
+        collision_squares(x_squares[0],size, x_squares[1],y_squares[0], y_squares[1],&arr_right[1],&arr_right[0],&arr_Up[1],&arr_Up[0]);
+        moveXY(&x_squares[0],&arr_right[1],S_WIDTH -size);
+        moveXY(&y_squares[0],&arr_Up[0],S_HEIGHT -size);
+        moveXY(& x_squares[1],&arr_right[0],S_WIDTH -size);
+        moveXY(&y_squares[1],&arr_Up[1],S_HEIGHT -size);
+        square(frame,x_squares[0],y_squares[0],redF,size);
+        square(frame, x_squares[1],y_squares[1],yellowF,size);
         display(frame);
         Sleep(100);
         
