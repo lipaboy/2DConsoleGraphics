@@ -26,19 +26,25 @@ int main()
 
     drawBackground(frame, blackF);
     display(frame);
-    int x_squares[2];
-    int y_squares[2];
+    int x_squares[3];
+    int y_squares[3];
+    
     x_squares[0]=20;
     x_squares[1]=50;
+    x_squares[2]=50;
     y_squares[0]=35;
     y_squares[1]=35;
-    int arr_right[2];
-    int arr_Up[2];
+    y_squares[2]=12;
+    int arr_right[3];
+    int arr_Up[3];
     arr_right[0]=1;
     arr_right[1]=0;
+    arr_right[2]=0;
     arr_Up[0]=1;
     arr_Up[1]=0;
+    arr_Up[2]=0;
     int size=17;
+    
     
     while (1)
     {
@@ -49,12 +55,23 @@ int main()
 
         drawBackground(frame, blackF);
         collision_squares(x_squares[0],size, x_squares[1],y_squares[0], y_squares[1],&arr_right[1],&arr_right[0],&arr_Up[1],&arr_Up[0]);
-        moveXY(&x_squares[0],&arr_right[1],S_WIDTH -size);
+        collision_squares(x_squares[0],size, x_squares[2],y_squares[0], y_squares[2],&arr_right[2],&arr_right[0],&arr_Up[2],&arr_Up[0]);
+        collision_squares(x_squares[1],size, x_squares[2],y_squares[1], y_squares[2],&arr_right[2],&arr_right[1],&arr_Up[2],&arr_Up[1]);
+        
         moveXY(&y_squares[0],&arr_Up[0],S_HEIGHT -size);
-        moveXY(& x_squares[1],&arr_right[0],S_WIDTH -size);
+       
         moveXY(&y_squares[1],&arr_Up[1],S_HEIGHT -size);
+        
+        moveXY(&y_squares[2],&arr_Up[2],S_HEIGHT -size);
+        int count =0;
+        while(count!=3)
+        {   
+            moveXY(&x_squares[count],&arr_right[count],S_WIDTH -size);
+            count+=1;
+        }
         square(frame,x_squares[0],y_squares[0],redF,size);
         square(frame, x_squares[1],y_squares[1],yellowF,size);
+        square(frame, x_squares[2],y_squares[2],dgreenF,size);
         display(frame);
         Sleep(100);
         
@@ -69,18 +86,24 @@ int main()
 
  void collision_squares(int x_red,int size,int x_yellow,int y_red,int y_yellow,int * const  is_right_yellow,int * const is_right_red,int *const is_Up1,int *const is_Up)
     {
-         if (((x_red+size>=x_yellow && absolute(x_red+size-x_yellow)<=1) || (x_red<=x_yellow+size && absolute(x_yellow+size-x_red)<=1))
+         if ( (x_red<=x_yellow+size && absolute(x_yellow+size-x_red)<=1)
             && absolute(y_red-y_yellow)>=0 && absolute(y_red-y_yellow)<=size)
         {
-            (*is_right_yellow)=1-(*is_right_yellow);
-            (*is_right_red)=1-(*is_right_red);
+            (*is_right_yellow)=0;
+            (*is_right_red)=1;// горизонт. отталкиванивние,красный справа
         }
-        if (((y_red<=y_yellow+size && absolute(y_yellow+size-y_red)<=1)|| (y_red+size>=y_yellow && absolute(y_yellow-(y_red+size))<=1 ))
+        else if  (((y_red<=y_yellow+size && absolute(y_yellow+size-y_red)<=1)|| (y_red+size>=y_yellow && absolute(y_yellow-(y_red+size))<=1 ))
             && absolute(x_red-x_yellow)>=0 && absolute(x_red-x_yellow)<=size)
         {
-            (*is_Up1)=1-(*is_Up1);
+            (*is_Up1)=1-(*is_Up1);// верт. отталкивание 
             (*is_Up)=1-(*is_Up);
         }
+        if ((x_red+size>=x_yellow && absolute(x_red+size-x_yellow)<=1) && absolute(y_red-y_yellow)>=0 && absolute(y_red-y_yellow)<=size)
+        {
+            (*is_right_red)=0;
+            (*is_right_yellow)=1;// горизонт. отталкиванивние,желтый справа
+        }
+
 
         
     }
