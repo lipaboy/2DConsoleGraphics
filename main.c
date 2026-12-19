@@ -26,28 +26,33 @@ int main()
 
     drawBackground(frame, blackF);
     display(frame);
-    int x_squares[3];
-    int y_squares[3];
+    int x_squares[4];
+    int y_squares[4];
     
     x_squares[0]=20;
     x_squares[1]=50;
     x_squares[2]=50;
+    x_squares[3]=70;
     y_squares[0]=35;
     y_squares[1]=35;
     y_squares[2]=12;
-    int arr_right[3];
-    int arr_Up[3];
+    y_squares[3]=35;
+    int arr_right[4];
+    int arr_Up[4];
     arr_right[0]=1;
     arr_right[1]=0;
     arr_right[2]=0;
+    arr_right[3]=1;
     arr_Up[0]=1;
     arr_Up[1]=0;
     arr_Up[2]=0;
+    arr_Up[3]=1;
     int size=17;
-    short int colours[3];
+    short int colours[4];
     colours[0]=redF;
     colours[1]=yellowF;
     colours[2]=dgreenF;
+    colours[3]=magentaF;
     
     
     while (1)
@@ -58,12 +63,33 @@ int main()
         }
 
         drawBackground(frame, blackF);
-        collision_squares(x_squares[0],size, x_squares[1],y_squares[0], y_squares[1],&arr_right[1],&arr_right[0],&arr_Up[1],&arr_Up[0]);
-        collision_squares(x_squares[0],size, x_squares[2],y_squares[0], y_squares[2],&arr_right[2],&arr_right[0],&arr_Up[2],&arr_Up[0]);
-        collision_squares(x_squares[1],size, x_squares[2],y_squares[1], y_squares[2],&arr_right[2],&arr_right[1],&arr_Up[2],&arr_Up[1]);
-        
+        // 0 и 1
+      
         int count =0;
-        while(count!=3)
+        while(count!=1)
+        {
+            collision_squares(x_squares[count],size, x_squares[count+1],y_squares[count],
+                 y_squares[count+1],&arr_right[count+1],&arr_right[count],&arr_Up[count+1],&arr_Up[count]);
+            count +=1;
+        }
+        //2 and 0 
+        //2 and 1
+        count =0;
+        while(count!=2){
+            collision_squares(x_squares[count],size, x_squares[2],y_squares[count], y_squares[2],&arr_right[2],&arr_right[count],&arr_Up[2],&arr_Up[count]);
+            count +=1;
+        }
+
+       
+        // 1 and 3
+        // 2 and 3
+        // 0 and 3
+        collision_squares(x_squares[1],size, x_squares[3],y_squares[1], y_squares[3],&arr_right[3],&arr_right[1],&arr_Up[3],&arr_Up[1]);
+        collision_squares(x_squares[3],size, x_squares[2],y_squares[3], y_squares[2],&arr_right[2],&arr_right[3],&arr_Up[2],&arr_Up[3]);
+        collision_squares(x_squares[0],size, x_squares[3],y_squares[0], y_squares[3],&arr_right[3],&arr_right[0],&arr_Up[3],&arr_Up[0]);
+        // 4 0, 4 1, 4 2, 4 3 
+        count =0;
+        while(count!=4)
         {   
             moveXY(&x_squares[count],&arr_right[count],S_WIDTH -size);
             moveXY(&y_squares[count],&arr_Up[count],S_HEIGHT -size);
