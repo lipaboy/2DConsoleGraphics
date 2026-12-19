@@ -44,6 +44,10 @@ int main()
     arr_Up[1]=0;
     arr_Up[2]=0;
     int size=17;
+    short int colours[3];
+    colours[0]=redF;
+    colours[1]=yellowF;
+    colours[2]=dgreenF;
     
     
     while (1)
@@ -58,20 +62,15 @@ int main()
         collision_squares(x_squares[0],size, x_squares[2],y_squares[0], y_squares[2],&arr_right[2],&arr_right[0],&arr_Up[2],&arr_Up[0]);
         collision_squares(x_squares[1],size, x_squares[2],y_squares[1], y_squares[2],&arr_right[2],&arr_right[1],&arr_Up[2],&arr_Up[1]);
         
-        moveXY(&y_squares[0],&arr_Up[0],S_HEIGHT -size);
-       
-        moveXY(&y_squares[1],&arr_Up[1],S_HEIGHT -size);
-        
-        moveXY(&y_squares[2],&arr_Up[2],S_HEIGHT -size);
         int count =0;
         while(count!=3)
         {   
             moveXY(&x_squares[count],&arr_right[count],S_WIDTH -size);
+            moveXY(&y_squares[count],&arr_Up[count],S_HEIGHT -size);
+            square(frame,x_squares[count],y_squares[count],colours[count],size);
             count+=1;
         }
-        square(frame,x_squares[0],y_squares[0],redF,size);
-        square(frame, x_squares[1],y_squares[1],yellowF,size);
-        square(frame, x_squares[2],y_squares[2],dgreenF,size);
+        
         display(frame);
         Sleep(100);
         
@@ -163,14 +162,14 @@ void line(Frame *frame,int x,int y,int x1,int y1)
     }
 }
 
-void square(Frame *frame,int x,int y,short Colour,int size)
+void square(Frame *frame,int x,int y,short int Colour,int size)
 {
     
     frame->penColor =Colour;
     frame->penWchar = 0x2588;
-    wchar_t debugStr[256];
-    swprintf_s(debugStr, 256, L" %d %d", x, y);
-    drawText(frame, 0, 0, debugStr, wcslen(debugStr), whiteF);
+   // wchar_t debugStr[256];
+    //swprintf_s(debugStr, 256, L" %d %d", x, y);
+    //drawText(frame, 0, 0, debugStr, wcslen(debugStr), whiteF);
     line(frame, x,y,x+size,y);//X
     line(frame, x,y,x,y+size);//Y
     line(frame, x,y+size,x+size,y+size);//X
